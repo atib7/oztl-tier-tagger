@@ -30,7 +30,7 @@ jobs:
               curl -fsSL "https://cdn.discordapp.com/emojis/${p#*:}.png?size=64" -o $F/${p%:*}.png
             done
             curl -fsSL https://official-zalith-tierlist.vercel.app/og.webp -o logo.webp
-            convert logo.webp -resize 128x128 src/main/resources/assets/oztl/icon.png
+            sudo apt-get update -qq && sudo apt-get install -y webp && dwebp logo.webp -o src/main/resources/assets/oztl/icon.png
             YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/$MC | jq -r '.[0].version')
             LOADER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
             curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml -o fapi.xml
