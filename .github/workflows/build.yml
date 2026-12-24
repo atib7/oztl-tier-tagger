@@ -1,0 +1,76 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21.1','1.21.2','1.21.3','1.21.4','1.21.5','1.21.6','1.21.7','1.21.8','1.21.9','1.21.10','1.21.11']
+    env:
+      MC: ${{ matrix.mc }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.2.1' }
+      - name: Build
+        shell: bash
+        run: |
+          exec > >(tee build.log) 2>&1
+          unzip -oq oztl-project.zip
+          F=src/main/resources/assets/oztl/textures/font
+          mkdir -p $F
+          for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873; do
+            curl -fsSL "https://cdn.discordapp.com/emojis/${p#*:}.png?size=64" -o $F/${p%:*}.png
+          done
+          curl -fsSL https://official-zalith-tierlist.vercel.app/og.webp -o logo.webp
+          convert logo.webp -resize 128x128 src/main/resources/assets/oztl/icon.png
+          YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/$MC | jq -r '.[0].version')
+          LOADER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
+          FAPI=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oP "(?<=<version>)[^<]*\+${MC//./\\.}(?=</version>)" | tail -1)
+          MODMENU=$(curl -fsSL -G https://api.modrinth.com/v2/project/modmenu/version --data-urlencode 'loaders=["fabric"]' --data-urlencode "game_versions=[\"$MC\"]" | jq -r '.[0].version_number')
+          echo "yarn=$YARN loader=$LOADER fapi=$FAPI modmenu=$MODMENU"
+          gradle build --stacktrace -Pmc=$MC -Pyarn=$YARN -Ploader=$LOADER -Pfapi=$FAPI -Pmodmenu=$MODMENU
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.mc }}
+          path: |
+            build.log
+            build/libs/*.jar
+  report:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+      - name: Release and report
+        shell: bash
+        run: |
+          mkdir jars report
+          for d in out/out-*; do
+            mc=${d#out/out-}
+            jar=$(find $d -name '*.jar' ! -name '*sources*' | head -1)
+            if [ -n "$jar" ]; then cp "$jar" jars/; echo "$mc OK" >> report/RESULT.txt
+            else
+              echo "$mc FAILED" >> report/RESULT.txt
+              { echo "== $mc"; grep -E -A4 'error:|What went wrong|curl:|Caused by' $d/build.log | head -50; } >> report/ERRORS.txt
+            fi
+          done
+          if ls jars/*.jar >/dev/null 2>&1; then gh release create v1.0.0-build${{ github.run_number }} jars/*.jar --title "OZTL Tier Tagger build ${{ github.run_number }}" --notes "Pick the jar that matches your Minecraft version."; fi
+          cd report
+          git init -q -b ci-logs
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "build ${{ github.run_number }}"
+          git push -qf https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }} ci-logs
