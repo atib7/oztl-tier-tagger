@@ -1,0 +1,112 @@
+----
++ unzip -oq oztl-project.zip
++ sed -i 's/"minecraft": "\${mc}"/"minecraft": ">=1.21 <=1.21.11"/' src/main/resources/fabric.mod.json
++ F=src/main/resources/assets/oztl/textures/font
++ mkdir -p src/main/resources/assets/oztl/textures/font
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1473539450545111242.png?size=64' -o src/main/resources/assets/oztl/textures/font/overall.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1468132756004278376.png?size=64' -o src/main/resources/assets/oztl/textures/font/sword.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1579476847907971275.png?size=64' -o src/main/resources/assets/oztl/textures/font/axe.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1579475494967967756.png?size=64' -o src/main/resources/assets/oztl/textures/font/uhc.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1570806692243972226.png?size=64' -o src/main/resources/assets/oztl/textures/font/nethpot.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1567859428848570388.png?size=64' -o src/main/resources/assets/oztl/textures/font/crystal.png
++ for p in overall:1473539450545111242 sword:1468132756004278376 axe:1579476847907971275 uhc:1579475494967967756 nethpot:1570806692243972226 crystal:1567859428848570388 smp:1579723125308792873
++ curl -fsSL 'https://cdn.discordapp.com/emojis/1579723125308792873.png?size=64' -o src/main/resources/assets/oztl/textures/font/smp.png
++ curl -fsSL https://official-zalith-tierlist.vercel.app/og.webp -o logo.webp
++ sudo apt-get update -qq
++ sudo apt-get install -y webp
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libgif7 libglut3.12 libopengl0
+The following NEW packages will be installed:
+  libgif7 libglut3.12 libopengl0 webp
+0 upgraded, 4 newly installed, 0 to remove and 250 not upgraded.
+Need to get 269 kB of archives.
+After this operation, 1033 kB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgif7 amd64 5.2.2-1ubuntu1.2 [35.6 kB]
+Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 libglut3.12 amd64 3.4.0-1build1 [98.0 kB]
+Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libopengl0 amd64 1.7.0-1build1 [32.8 kB]
+Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 webp amd64 1.3.2-0.4build3 [103 kB]
+Fetched 269 kB in 0s (6838 kB/s)
+Selecting previously unselected package libgif7:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216822 files and directories currently installed.)
+Preparing to unpack .../libgif7_5.2.2-1ubuntu1.2_amd64.deb ...
+Unpacking libgif7:amd64 (5.2.2-1ubuntu1.2) ...
+Selecting previously unselected package libglut3.12:amd64.
+Preparing to unpack .../libglut3.12_3.4.0-1build1_amd64.deb ...
+Unpacking libglut3.12:amd64 (3.4.0-1build1) ...
+Selecting previously unselected package libopengl0:amd64.
+Preparing to unpack .../libopengl0_1.7.0-1build1_amd64.deb ...
+Unpacking libopengl0:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package webp.
+Preparing to unpack .../webp_1.3.2-0.4build3_amd64.deb ...
+Unpacking webp (1.3.2-0.4build3) ...
+Setting up libopengl0:amd64 (1.7.0-1build1) ...
+Setting up libglut3.12:amd64 (3.4.0-1build1) ...
+Setting up libgif7:amd64 (5.2.2-1ubuntu1.2) ...
+Setting up webp (1.3.2-0.4build3) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ dwebp logo.webp -o src/main/resources/assets/oztl/icon.png
+Decoded logo.webp. Dimensions: 80 x 80 . Format: lossy. Now saving...
+Saved file src/main/resources/assets/oztl/icon.png
+++ curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/1.21.1
+++ jq -r '.[0].version'
++ YARN=1.21.1+build.3
+++ curl -fsSL https://meta.fabricmc.net/v2/versions/loader
+++ jq -r '[.[]|select(.stable)][0].version'
++ LOADER=0.20.1
++ curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml -o fapi.xml
+++ grep -oP '(?<=<version>)[^<]*\+1\.21\.1(?=</version>)' fapi.xml
+++ tail -1
++ FAPI=0.116.19+1.21.1
++ curl -fsSL -G https://api.modrinth.com/v2/project/modmenu/version --data-urlencode 'loaders=["fabric"]' --data-urlencode 'game_versions=["1.21.1"]' -o modmenu.json
+++ jq -r '.[0].version_number' modmenu.json
++ MODMENU=11.0.5
++ gradle build --stacktrace -Pmc=1.21.1 -Pyarn=1.21.1+build.3 -Ploader=0.20.1 -Pfapi=0.116.19+1.21.1 -Pmodmenu=11.0.5
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.14.10
+
+duplicate input class net/fabricmc/fabric/mixin/tag/package-info, from /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v2/2.12.0+c3656daa19/164fe01e6867332061725744e5ff97637e376252/fabric-convention-tags-v2-2.12.0+c3656daa19.jar and /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/1.3.1+1eb36c0719/1bf87cb97360251988e24a68907157a5c5f6636e/fabric-tag-api-v1-1.3.1+1eb36c0719.jar
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :remapJar
+> Task :remapSourcesJar SKIPPED
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798157339854.json
+
+BUILD SUCCESSFUL in 17s
+5 actionable tasks: 5 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html
