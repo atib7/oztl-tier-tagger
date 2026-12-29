@@ -1,0 +1,24 @@
+plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
+
+version = "1.0.0+mc${mc}"
+base { archivesName = 'mobiletiers-tagger' }
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings "net.fabricmc:yarn:${yarn}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fapi}"
+    modCompileOnly("maven.modrinth:modmenu:${modmenu}") { transitive = false }
+}
+
+processResources {
+    def props = [version: project.version, mc: project.property('mc')]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') { expand(props) }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }

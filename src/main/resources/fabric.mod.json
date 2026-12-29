@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "mobiletiers",
+  "version": "${version}",
+  "name": "MobileTiers Tagger",
+  "description": "Shows MobileTiers tiers next to player names.",
+  "authors": [
+    "atib7"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mobiletiers/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.mobiletiers.Tagger"
+    ],
+    "modmenu": [
+      "dev.mobiletiers.ModMenuEntry"
+    ]
+  },
+  "mixins": [
+    "mobiletiers.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21 <=1.21.11",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

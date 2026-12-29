@@ -1,0 +1,48 @@
+name: build
+on:
+  push:
+    branches: [mobiletiers]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      MC: '1.21.1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.2.1' }
+      - name: Build
+        shell: bash
+        run: |
+          {
+            set -ex
+            YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/$MC | jq -r '.[0].version')
+            LOADER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
+            curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml -o fapi.xml
+            FAPI=$(grep -oP "(?<=<version>)[^<]*\+1\.21\.1(?=</version>)" fapi.xml | tail -1)
+            curl -fsSL -G https://api.modrinth.com/v2/project/modmenu/version --data-urlencode 'loaders=["fabric"]' --data-urlencode "game_versions=[\"$MC\"]" -o modmenu.json
+            MODMENU=$(jq -r '.[0].version_number' modmenu.json)
+            gradle build --stacktrace -Pmc=$MC -Pyarn=$YARN -Ploader=$LOADER -Pfapi=$FAPI -Pmodmenu=$MODMENU
+          } 2>&1 | tee build.log
+      - name: Release
+        run: |
+          cp build/libs/mobiletiers-tagger-1.0.0+mc1.21.1.jar mobiletiers-tagger-1.0.0-mc1.21-1.21.11.jar
+          gh release create mobiletiers-v1.0.0-build${{ github.run_number }} --target ${{ github.sha }} --latest=false mobiletiers-tagger-1.0.0-mc1.21-1.21.11.jar --title "MobileTiers Tagger build ${{ github.run_number }}" --notes "One jar for Minecraft 1.21 to 1.21.11."
+      - name: Save log
+        if: always()
+        shell: bash
+        run: |
+          mkdir report
+          { grep -E -A4 'error:|What went wrong' build.log | head -80; echo ----; tail -150 build.log; } > report/ERRORS.txt || true
+          echo "${{ job.status }}" > report/RESULT.txt
+          cd report
+          git init -q -b ci-logs-mobiletiers
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "build ${{ github.run_number }}"
+          git push -qf https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }} ci-logs-mobiletiers
